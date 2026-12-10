@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, let $G_n$ be the book graph formed by gluing $n-2$ triangles along a single common edge, with distinct third vertices.",
+      "id": "book-graph",
+      "lean_fragment": "abbrev CorryBookCycleSystems.BookVertex (n : ℕ) := Option (Option (Fin (n - 2)))\n\ndef CorryBookCycleSystems.isSpine {α : Type} (v : Option (Option α)) : Prop :=\n  v = none ∨ v = some none\n\ndef CorryBookCycleSystems.bookOn (n : ℕ) :\n    SimpleGraph (CorryBookCycleSystems.BookVertex n) where\n  Adj u v := u ≠ v ∧ (CorryBookCycleSystems.isSpine u ∨ CorryBookCycleSystems.isSpine v)\n  symm := ⟨fun _ _ h => ⟨Ne.symm h.1, or_comm.mp h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite and simple. If $G$ has $c(G)$ connected components, including isolated vertices, the corank of its graphic matroid is $g(G)=|E(G)|-|V(G)|+c(G)$.",
+      "id": "graphic-corank",
+      "lean_fragment": "def CorryBookCycleSystems.corank {V : Type} (G : SimpleGraph V) : ℕ :=\n  Nat.card G.edgeSet + Nat.card G.ConnectedComponent - Nat.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A circuit is the edge set of a simple graph cycle. A cycle of the matroid is a union of circuits.",
+      "id": "circuits-and-cycles",
+      "lean_fragment": "def CorryBookCycleSystems.IsCircuit {V : Type} (G : SimpleGraph V)\n    (C : Set (Sym2 V)) : Prop :=\n  ∃ (v : V) (p : G.Walk v v), p.IsCycle ∧ C = p.edgeSet\n\n/-- Every edge of a matroid cycle belongs to a circuit contained in that cycle. -/\ndef CorryBookCycleSystems.IsCycle {V : Type} (G : SimpleGraph V)\n    (C : Set (Sym2 V)) : Prop :=\n  ∀ e ∈ C, ∃ D, CorryBookCycleSystems.IsCircuit G D ∧ e ∈ D ∧ D ⊆ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle system is an unordered set $\\mathcal C$ of $g(G)$ matroid cycles such that for every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, the set of edges occurring in exactly one member of $\\mathcal S$ contains a circuit.",
+      "id": "cycle-system",
+      "lean_fragment": "def CorryBookCycleSystems.uniqueUnion {V : Type}\n    (F : Set (Set (Sym2 V))) : Set (Sym2 V) :=\n  {e | ∃! C, C ∈ F ∧ e ∈ C}\n\ndef CorryBookCycleSystems.corank {V : Type} (G : SimpleGraph V) : ℕ :=\n  Nat.card G.edgeSet + Nat.card G.ConnectedComponent - Nat.card V\n\n/-- A family of matroid cycles with the prescribed size and unique union property. -/\ndef CorryBookCycleSystems.IsCycleSystem {V : Type} (G : SimpleGraph V)\n    (F : Set (Set (Sym2 V))) : Prop :=\n  F.ncard = CorryBookCycleSystems.corank G ∧\n  (∀ C ∈ F, CorryBookCycleSystems.IsCycle G C) ∧\n  (∀ S ⊆ F, S.Nonempty →\n    ∃ D, CorryBookCycleSystems.IsCircuit G D ∧ D ⊆ CorryBookCycleSystems.uniqueUnion S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count distinguishes different families of edge sets in the given graph even when a graph automorphism carries one to another.",
+      "id": "cycle-system-count",
+      "lean_fragment": "def CorryBookCycleSystems.cycleSystemCount {V : Type} (G : SimpleGraph V) : ℕ :=\n  Nat.card {F : Set (Set (Sym2 V)) // CorryBookCycleSystems.IsCycleSystem G F}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts both that $s(G_n)=(n-1)^{n-3}$ for every such $n$",
+      "id": "exact-book-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 3 ≤ n →\n    CorryBookCycleSystems.cycleSystemCount (CorryBookCycleSystems.bookOn n) = (n - 1) ^ (n - 3)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that $s(H)\\le s(G_n)$ for every such $n$ and every simple graph $H$ on $n$ vertices.",
+      "id": "same-order-maximality",
+      "lean_fragment": "  (∀ n : ℕ, 3 ≤ n → ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    Nat.card V = n →\n    CorryBookCycleSystems.cycleSystemCount G ≤\n      CorryBookCycleSystems.cycleSystemCount (CorryBookCycleSystems.bookOn n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines cycle systems on the edge sets of finite simple graphs and places the exact book count and the same-order upper bound in one conjunction.",
+      "credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson and Lixing Yi posed both assertions in arXiv:2509.11460v1. The fixed TrureTuring formalization supplies the book count and a later refutation of maximality.",
+      "motivation": "Conjecture 6.5 asks how many cycle systems a book graph has and whether its count is greatest among all simple graphs of the same order.",
+      "statement": "For every integer $n\\ge 3$, let $G_n$ be the book graph formed by gluing $n-2$ triangles along a single common edge, with distinct third vertices. Write $s(G)$ for the number of cycle systems of the graphic matroid of $G$. The conjecture asserts both that $s(G_n)=(n-1)^{n-3}$ for every such $n$, and that $s(H)\\le s(G_n)$ for every such $n$ and every simple graph $H$ on $n$ vertices.",
+      "title": "Corry et al.’s Conjecture 6.5 on counting and maximizing cycle systems of book graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标在有限简单图的边集上定义环系，将书图的精确计数与对所有同阶简单图的上界写成一个合取命题。",
+      "credit": "两项断言由 Scott Corry、Anton Dochtermann、Solís McClain、David Perkinson 和 Lixing Yi 在 arXiv:2509.11460v1 中提出。固定版本的 TrureTuring 形式化给出书图计数，并用风车图否证极值断言。",
+      "motivation": "猜想 6.5 询问书图有多少环系，以及它的环系数能否达到所有同阶简单图中的最大值。",
+      "statement": "对每个整数 $n\\ge 3$，把 $n-2$ 个三角形沿同一条边粘合，且各三角形的第三个顶点互不相同，所得的图记为书图 $G_n$。记 $s(G)$ 为图 $G$ 的图拟阵的环系数。猜想同时断言，对每个这样的 $n$ 都有 $s(G_n)=(n-1)^{n-3}$，并且对每个这样的 $n$ 及任意有 $n$ 个顶点的简单图 $H$，都有 $s(H)\\le s(G_n)$。",
+      "title": "Corry 等人的猜想 6.5：书图的环系计数与极值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041049-820D-CorryBookCycleSystemMaximality",
+  "review_scope": {
+    "boundary_cases": "At n = 3 the book is the triangle and the power is one. Isolated vertices enter the component count, and forests give a valid empty cycle system.",
+    "correspondence": {
+      "conclusion": "The count on the book is (n − 1) raised to n − 3, and the count on every simple graph of the same order is at most that of the book.",
+      "correspondence": "The book construction, counts of sets of edge sets, two universal quantifiers, and the directions of equality and comparison match in the paper, frozen README and Lean target.",
+      "definitions": "Section 2.1 gives graphic matroid circuits, cycles, rank and corank. Definitions 3.1 and 3.3 give the exact-one unique union and dependence condition with the prescribed family size.",
+      "hypotheses": "Each integer n is at least three. The book glues n − 2 triangles along one common edge using distinct third vertices. Each comparison graph is finite, simple and has n vertices.",
+      "reviewer": "site-review-8j92PKxi5Z7gXVuAjTXEVbOQN_ddoXZlW1PcSlxRxhk",
+      "scope": "The target is the full positive conjunction posed by Corry et al. in 2025. TrureTuring is credited for the later resolution. The count ranges over cycle systems on each fixed graph.",
+      "source_statement": "ArXiv:2509.11460v1, Section 6.1, Conjecture 6.5, page 22 asks for the book count and asserts it is maximal over all simple graphs of the same order."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines its own graphic cycle systems. Its source meanings follow from Section 2.1 and Definitions 3.1 and 3.3 of the paper.",
+    "domains": "The parameters are natural numbers with 3 ≤ n and finite simple graphs with exactly n vertices. Graph cycles use actual edge sets, whose finite families are counted as sets.",
+    "nonvacuity": "Every admissible n supplies a book and comparison graphs. A cycle-system witness for the book is provided by the page triangles, using a triangle for a singleton subfamily and a four-cycle for a subfamily with two or more pages.",
+    "preparer": "site-publication-e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
+    "reviewer": "site-review-8j92PKxi5Z7gXVuAjTXEVbOQN_ddoXZlW1PcSlxRxhk",
+    "source_sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171",
+    "target_digest": "ba2b0270c0c9d4fac982d7c77a53c1be3f2c3b1ada48e659d7348d1b7bc6fe1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott Corry",
+      "Anton Dochtermann",
+      "Solís McClain",
+      "David Perkinson",
+      "Lixing Yi"
+    ],
+    "locator": "§6.1, Conjecture 6.5, p. 22 (printed and PDF page). Unique unions and cycle systems are defined in §3, Definitions 3.1 and 3.3, pp. 7–8.",
+    "path": "README.md",
+    "prior_credit": "Corry, Dochtermann, McClain, Perkinson, and Yi posed both assertions in Conjecture 6.5. The fixed TrureTuring formalization proves the book count for every order at least three and refutes maximality using a connected triangular windmill on 49 vertices. The cited result negates the full conjunction.",
+    "revision": "e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
+    "sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171"
+  },
+  "source_digest": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171",
+  "sources": {
+    "README.md": {
+      "sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A circuit of the graphic matroid is the edge set of a simple cycle. -/\ndef CorryBookCycleSystems.IsCircuit {V : Type} (G : SimpleGraph V)\n    (C : Set (Sym2 V)) : Prop :=\n  ∃ (v : V) (p : G.Walk v v), p.IsCycle ∧ C = p.edgeSet\n\n/-- Every edge of a matroid cycle belongs to a circuit contained in that cycle. -/\ndef CorryBookCycleSystems.IsCycle {V : Type} (G : SimpleGraph V)\n    (C : Set (Sym2 V)) : Prop :=\n  ∀ e ∈ C, ∃ D, CorryBookCycleSystems.IsCircuit G D ∧ e ∈ D ∧ D ⊆ C\n\n/-- The edges occurring in exactly one member of a family. -/\ndef CorryBookCycleSystems.uniqueUnion {V : Type}\n    (F : Set (Set (Sym2 V))) : Set (Sym2 V) :=\n  {e | ∃! C, C ∈ F ∧ e ∈ C}\n\ndef CorryBookCycleSystems.corank {V : Type} (G : SimpleGraph V) : ℕ :=\n  Nat.card G.edgeSet + Nat.card G.ConnectedComponent - Nat.card V\n\n/-- A family of matroid cycles with the prescribed size and unique union property. -/\ndef CorryBookCycleSystems.IsCycleSystem {V : Type} (G : SimpleGraph V)\n    (F : Set (Set (Sym2 V))) : Prop :=\n  F.ncard = CorryBookCycleSystems.corank G ∧\n  (∀ C ∈ F, CorryBookCycleSystems.IsCycle G C) ∧\n  (∀ S ⊆ F, S.Nonempty →\n    ∃ D, CorryBookCycleSystems.IsCircuit G D ∧ D ⊆ CorryBookCycleSystems.uniqueUnion S)\n\ndef CorryBookCycleSystems.cycleSystemCount {V : Type} (G : SimpleGraph V) : ℕ :=\n  Nat.card {F : Set (Set (Sym2 V)) // CorryBookCycleSystems.IsCycleSystem G F}\n\n/-- The two spine vertices are none and some none. -/\nabbrev CorryBookCycleSystems.BookVertex (n : ℕ) := Option (Option (Fin (n - 2)))\n\ndef CorryBookCycleSystems.isSpine {α : Type} (v : Option (Option α)) : Prop :=\n  v = none ∨ v = some none\n\ndef CorryBookCycleSystems.bookOn (n : ℕ) :\n    SimpleGraph (CorryBookCycleSystems.BookVertex n) where\n  Adj u v := u ≠ v ∧ (CorryBookCycleSystems.isSpine u ∨ CorryBookCycleSystems.isSpine v)\n  symm := ⟨fun _ _ h => ⟨Ne.symm h.1, or_comm.mp h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Corry et al., Conjecture 6.5. Both the enumeration and the extremal assertion. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 3 ≤ n →\n    CorryBookCycleSystems.cycleSystemCount (CorryBookCycleSystems.bookOn n) = (n - 1) ^ (n - 3)) ∧\n  (∀ n : ℕ, 3 ≤ n → ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    Nat.card V = n →\n    CorryBookCycleSystems.cycleSystemCount G ≤\n      CorryBookCycleSystems.cycleSystemCount (CorryBookCycleSystems.bookOn n))\n",
+    "state": "preparing",
+    "target_digest": "ba2b0270c0c9d4fac982d7c77a53c1be3f2c3b1ada48e659d7348d1b7bc6fe1a"
+  },
+  "target_id": "proposition"
+}

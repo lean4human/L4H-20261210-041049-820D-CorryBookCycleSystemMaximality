@@ -24,6 +24,30 @@
           "value": "该猜想既要求精确计算书图中满足重叠条件的环系数，也询问这一计数是否在所有同阶简单图中达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 3 the book is the triangle and the power is one. Isolated vertices enter the component count, and forests give a valid empty cycle system.",
+        "correspondence": {
+          "conclusion": "The count on the book is (n − 1) raised to n − 3, and the count on every simple graph of the same order is at most that of the book.",
+          "correspondence": "The book construction, counts of sets of edge sets, two universal quantifiers, and the directions of equality and comparison match in the paper, frozen README and Lean target.",
+          "definitions": "Section 2.1 gives graphic matroid circuits, cycles, rank and corank. Definitions 3.1 and 3.3 give the exact-one unique union and dependence condition with the prescribed family size.",
+          "hypotheses": "Each integer n is at least three. The book glues n − 2 triangles along one common edge using distinct third vertices. Each comparison graph is finite, simple and has n vertices.",
+          "reviewer": "site-review-8j92PKxi5Z7gXVuAjTXEVbOQN_ddoXZlW1PcSlxRxhk",
+          "scope": "The target is the full positive conjunction posed by Corry et al. in 2025. TrureTuring is credited for the later resolution. The count ranges over cycle systems on each fixed graph.",
+          "source_statement": "ArXiv:2509.11460v1, Section 6.1, Conjecture 6.5, page 22 asks for the book count and asserts it is maximal over all simple graphs of the same order."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines its own graphic cycle systems. Its source meanings follow from Section 2.1 and Definitions 3.1 and 3.3 of the paper.",
+        "domains": "The parameters are natural numbers with 3 ≤ n and finite simple graphs with exactly n vertices. Graph cycles use actual edge sets, whose finite families are counted as sets.",
+        "evidence": {
+          "audit_sha256": "94bf677362b8b1fcd577ec4a60e81fa848b4ef7fd80528617faabd231e9f7193",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5bffafbf33652408cdc904b7dcaa7fa791bfe5f4f8a1a3456fe43ca07a42224f"
+        },
+        "nonvacuity": "Every admissible n supplies a book and comparison graphs. A cycle-system witness for the book is provided by the page triangles, using a triangle for a singleton subfamily and a four-cycle for a subfamily with two or more pages.",
+        "preparer": "site-publication-e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
+        "reviewer": "site-review-8j92PKxi5Z7gXVuAjTXEVbOQN_ddoXZlW1PcSlxRxhk",
+        "source_sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171",
+        "target_digest": "ba2b0270c0c9d4fac982d7c77a53c1be3f2c3b1ada48e659d7348d1b7bc6fe1a"
+      },
       "source": {
         "authors": [
           "Scott Corry",
@@ -38,7 +62,7 @@
         "revision": "e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
         "sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba2b0270c0c9d4fac982d7c77a53c1be3f2c3b1ada48e659d7348d1b7bc6fe1a"
     }
   }
