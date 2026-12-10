@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041049-820D-CorryBookCycleSystemMaximality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $G_n$ be the book graph formed by gluing $n-2$ triangles along a single common edge, with distinct third vertices. Write $s(G)$ for the number of cycle systems of the graphic matroid of $G$. The conjecture asserts both that $s(G_n)=(n-1)^{n-3}$ for every such $n$, and that $s(H)\\le s(G_n)$ for every such $n$ and every simple graph $H$ on $n$ vertices.",
+          "title": "Corry et al.’s Conjecture 6.5 on counting and maximizing cycle systems of book graphs",
+          "value": "The conjecture asks for an exact count of the overlap-constrained families on a book graph and asks whether that count is greatest among all simple graphs of the same order."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，把 $n-2$ 个三角形沿同一条边粘合，且各三角形的第三个顶点互不相同，所得的图记为书图 $G_n$。记 $s(G)$ 为图 $G$ 的图拟阵的环系数。猜想同时断言，对每个这样的 $n$ 都有 $s(G_n)=(n-1)^{n-3}$，并且对每个这样的 $n$ 及任意有 $n$ 个顶点的简单图 $H$，都有 $s(H)\\le s(G_n)$。",
+          "title": "Corry 等人的猜想 6.5：书图的环系计数与极值",
+          "value": "该猜想既要求精确计算书图中满足重叠条件的环系数，也询问这一计数是否在所有同阶简单图中达到最大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Scott Corry",
+          "Anton Dochtermann",
+          "Solís McClain",
+          "David Perkinson",
+          "Lixing Yi"
+        ],
+        "locator": "§6.1, Conjecture 6.5, p. 22 (printed and PDF page). Unique unions and cycle systems are defined in §3, Definitions 3.1 and 3.3, pp. 7–8.",
+        "path": "README.md",
+        "prior_credit": "Corry, Dochtermann, McClain, Perkinson, and Yi posed both assertions in Conjecture 6.5. The fixed TrureTuring formalization proves the book count for every order at least three and refutes maximality using a connected triangular windmill on 49 vertices. The cited result negates the full conjunction.",
+        "revision": "e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
+        "sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171"
+      },
+      "state": "preparing",
+      "target_digest": "ba2b0270c0c9d4fac982d7c77a53c1be3f2c3b1ada48e659d7348d1b7bc6fe1a"
+    }
+  }
 }
