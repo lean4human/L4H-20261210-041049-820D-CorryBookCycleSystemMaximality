@@ -35,11 +35,11 @@
         "locator": "§6.1, Conjecture 6.5, p. 22 (printed and PDF page). Unique unions and cycle systems are defined in §3, Definitions 3.1 and 3.3, pp. 7–8.",
         "path": "README.md",
         "prior_credit": "Corry, Dochtermann, McClain, Perkinson, and Yi posed both assertions in Conjecture 6.5. The fixed TrureTuring formalization proves the book count for every order at least three and refutes maximality using a connected triangular windmill on 49 vertices. The cited result negates the full conjunction.",
-        "revision": "e1a3c481062a0f1f2dca582a900f6a69cd37f2c7",
-        "sha256": "0e632e2def5ef4ef888a26c7200230660044c6458507dd62fd2c2e22ee089171"
+        "revision": "eeead4ade1d3e7c472f65370c9c8f96605cd8de8",
+        "sha256": "59c3a0974972cbce8d48dd532788444f2f799251fcc404d841b145e16647307d"
       },
       "state": "preparing",
-      "target_digest": "ba2b0270c0c9d4fac982d7c77a53c1be3f2c3b1ada48e659d7348d1b7bc6fe1a"
+      "target_digest": "41c5c96dfe058411b60372299a52a0554300beb8c565a1385c30e9ddc159fa6f"
     }
   }
 }
