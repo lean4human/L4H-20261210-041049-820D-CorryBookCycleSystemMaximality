@@ -15,7 +15,7 @@ def CorryBookCycleSystems.uniqueUnion {V : Type}
     (F : Set (Set (Sym2 V))) : Set (Sym2 V) :=
   {e | ∃! C, C ∈ F ∧ e ∈ C}
 
-def CorryBookCycleSystems.corank {V : Type} (G : SimpleGraph V) : ℕ :=
+noncomputable def CorryBookCycleSystems.corank {V : Type} (G : SimpleGraph V) : ℕ :=
   Nat.card G.edgeSet + Nat.card G.ConnectedComponent - Nat.card V
 
 /-- A family of matroid cycles with the prescribed size and unique union property. -/
@@ -26,7 +26,7 @@ def CorryBookCycleSystems.IsCycleSystem {V : Type} (G : SimpleGraph V)
   (∀ S ⊆ F, S.Nonempty →
     ∃ D, CorryBookCycleSystems.IsCircuit G D ∧ D ⊆ CorryBookCycleSystems.uniqueUnion S)
 
-def CorryBookCycleSystems.cycleSystemCount {V : Type} (G : SimpleGraph V) : ℕ :=
+noncomputable def CorryBookCycleSystems.cycleSystemCount {V : Type} (G : SimpleGraph V) : ℕ :=
   Nat.card {F : Set (Set (Sym2 V)) // CorryBookCycleSystems.IsCycleSystem G F}
 
 /-- The two spine vertices are none and some none. -/
