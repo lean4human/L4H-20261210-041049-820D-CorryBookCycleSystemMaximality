@@ -24,6 +24,30 @@
           "value": "该猜想既要求精确计算书图中满足重叠条件的环系数，也询问这一计数是否在所有同阶简单图中达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "At order three the book is a triangle and the exponent is zero. Isolated vertices contribute to the graphic corank through the component count. A forest has corank zero and its empty family is a cycle system.",
+        "correspondence": {
+          "conclusion": "The count on the book is (n − 1) raised to n − 3, and the count on every simple graph of the same order is at most that of the book.",
+          "correspondence": "The book construction, counts of sets of edge sets, two universal quantifiers, and the directions of equality and comparison match in the paper, frozen README and Lean target.",
+          "definitions": "Section 2.1 gives graphic matroid circuits, cycles, rank and corank. Definitions 3.1 and 3.3 give the exact-one unique union and dependence condition with the prescribed family size.",
+          "hypotheses": "The order is at least three, the range of the construction with at least one triangular page. The book identifies one edge of all pages and has distinct page vertices. Each comparison graph is simple and has precisely that order.",
+          "reviewer": "site-review-0zJB3nYFYMDcsm5cUSs_Cdolbb2pDqoreXzHknRaTdA",
+          "scope": "The positive target is the conjunction posed by Corry and coauthors. The Trureturing result refutes maximality and thereby the conjunction. The enumeration is true and has its own source clause.",
+          "source_statement": "On page 22 of the first arXiv version, Conjecture 6.5 asserts both the exact cycle-system count of the book and maximality over all simple graphs on the same number of vertices."
+        },
+        "dependencies": "The target imports Mathlib and defines the graphic specialization itself. The source definitions are on pages 5 through 8. The two noncomputable declarations retain their original natural cardinality expressions.",
+        "domains": "The parameters are natural numbers with 3 ≤ n and finite simple graphs with exactly n vertices. Graph cycles use actual edge sets, whose finite families are counted as sets.",
+        "evidence": {
+          "audit_sha256": "4c2a3e4c7259cc16a9c7f49b6e6603e17ae2e154e0a67dd0bdff6b89fa5e8415",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9a6f638827270696da33c0cd1377fe401d91d58db09d233f6289069393038fae"
+        },
+        "nonvacuity": "Every admissible n supplies a book and comparison graphs. A cycle-system witness for the book is provided by the page triangles, using a triangle for a singleton subfamily and a four-cycle for a subfamily with two or more pages.",
+        "preparer": "site-publication-eeead4ade1d3e7c472f65370c9c8f96605cd8de8",
+        "reviewer": "site-review-0zJB3nYFYMDcsm5cUSs_Cdolbb2pDqoreXzHknRaTdA",
+        "source_sha256": "59c3a0974972cbce8d48dd532788444f2f799251fcc404d841b145e16647307d",
+        "target_digest": "41c5c96dfe058411b60372299a52a0554300beb8c565a1385c30e9ddc159fa6f"
+      },
       "source": {
         "authors": [
           "Scott Corry",
@@ -38,7 +62,7 @@
         "revision": "eeead4ade1d3e7c472f65370c9c8f96605cd8de8",
         "sha256": "59c3a0974972cbce8d48dd532788444f2f799251fcc404d841b145e16647307d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41c5c96dfe058411b60372299a52a0554300beb8c565a1385c30e9ddc159fa6f"
     }
   }
