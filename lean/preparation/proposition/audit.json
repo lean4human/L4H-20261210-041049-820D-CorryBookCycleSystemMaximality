@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 3 there is one third vertex and hence one triangle. The two assertions apply starting with that case.",
+      "clause": "book-graph",
+      "conclusion": "The common spine edge and the two edges to each third vertex give precisely the glued triangles specified for G_n.",
+      "definitions": "The vertices none and some none are the spine endpoints. A vertex of the form some of some of an element of the finite index type is the third vertex of one page. The adjacency rule gives the spine edge and the two spokes of each page.",
+      "dependencies": "The construction uses Option, Fin and Mathlib SimpleGraph. Symmetry follows by swapping the endpoints and the two spine predicates.",
+      "hypotheses": "The bound 3 ≤ n ensures n - 2 pages and gives exactly n vertices. The inequality on vertices in Adj enforces a loopless graph with one edge per adjacent pair.",
+      "nonvacuity": "The spine and at least one page make a connected graph at every admissible n. This supplies the comparison graph at each order.",
+      "quantifiers": "The book is specified for each natural number n with 3 ≤ n. Under that bound the natural numbers index all integers used in the manuscript.",
+      "scope_and_credit": "Corry et al. specify the book construction in Conjecture 6.5 on page 22. The definition fixes their graph for both parts of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each forest has corank zero, including edgeless graphs with isolated vertices. For a connected book the component contribution equals one.",
+      "clause": "graphic-corank",
+      "conclusion": "The corank is |E| minus the spanning forest rank. Lean adds the component count to the edge count before subtracting |V|, so the natural subtraction gives that value.",
+      "definitions": "SimpleGraph.ConnectedComponent indexes all components. A spanning forest has |V| minus the number of components many edges, which is the rank of the graphic matroid.",
+      "dependencies": "The rank formula follows by taking one spanning tree in each component of the graph and using forest independence from Section 2.1. The revised noncomputable annotation permits the same cardinality expression.",
+      "hypotheses": "Finiteness makes the three natural cardinalities genuine finite counts. Isolated vertices contribute one to both vertex count and component count.",
+      "nonvacuity": "A spanning forest exists for every finite simple graph. Its size guarantees |V| ≤ |E| + c(G), so natural subtraction has the intended value.",
+      "quantifiers": "The corank formula is applied to each finite simple graph whose systems are counted, including each comparison graph of the prescribed order.",
+      "scope_and_credit": "Section 2.1 gives matroid corank and graphic rank for a connected graph. The component formula expresses the same invariant for the full comparison in Conjecture 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge set is a union of zero circuits. A singleton subfamily of a cycle system must still have a dependent unique union, so an empty member cannot occur.",
+      "clause": "circuits-and-cycles",
+      "conclusion": "The existential walk recognizes graphic circuits as edge sets. The containment and coverage condition gives exactly unions of these circuits.",
+      "definitions": "Minimal edge sets that fail to be forests are exactly the edge sets of simple graph cycles. The union of the contained circuits covers the proposed matroid cycle edgewise.",
+      "dependencies": "The correspondence uses the forest independence and union-of-circuits definitions on page 5, together with Mathlib closed simple walks and their edge sets.",
+      "hypotheses": "The closed walk is in the given graph, so its edge set is in the graphic ground set. The edgewise condition for a matroid cycle also places every edge of that cycle in this ground set.",
+      "nonvacuity": "A page triangle supplies a circuit and a cycle in every book in the domain. Its inclusion in larger unions is governed by the same edgewise coverage definition.",
+      "quantifiers": "A circuit has a witness closed walk with the Mathlib IsCycle predicate. For every edge in a matroid cycle the formal condition asks for a contained circuit through that edge.",
+      "scope_and_credit": "These are the graphic specializations of the matroid definitions of Corry et al., Section 2.1. The range of allowable members includes unions of several circuits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subfamily imposes no condition. At corank zero the empty family qualifies, and for a one-member subfamily the unique union is the member itself.",
+      "clause": "cycle-system",
+      "conclusion": "Every nonempty subfamily must have a dependent unique union. This is the second condition of Definition 3.3 once the family size and member conditions are imposed.",
+      "definitions": "The set of edge sets models an unordered collection of distinct matroid cycles. The unique-existence predicate implements Definition 3.1 and a contained circuit expresses dependence.",
+      "dependencies": "The dependence criterion on page 5, the exact-one rule of Definition 3.1 and the size and subfamily tests of Definition 3.3 jointly determine IsCycleSystem.",
+      "hypotheses": "The set cardinality must equal the graphic corank, and every element of F must pass the matroid-cycle predicate. The subfamily can equal F.",
+      "nonvacuity": "A book's page triangles form a family of the requisite size. Each chosen page has private edges, and a single chosen page has its full circuit as unique union. For several pages the private edges of two pages form a four-cycle.",
+      "quantifiers": "For every set S contained in the family F, the circuit witness is required whenever S is nonempty. Each edge enters the unique union exactly when there is a unique member of S containing it.",
+      "scope_and_credit": "Corry et al. distinguish cycle systems from systems whose members are all circuits in Definition 3.3 and Remark 3.4. The target uses cycle systems for the whole comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the subtype is empty its cardinality is zero. A forest has a single admissible family, the empty set of cycles.",
+      "clause": "cycle-system-count",
+      "conclusion": "The cardinality counts the individual admissible families of a fixed graph. Families moved to distinct sets by an automorphism contribute separately.",
+      "definitions": "On a finite vertex type, unordered vertex pairs form a finite type and the iterated sets of pairs form a finite type. The cardinality of the admissible subtype is therefore the usual finite count.",
+      "dependencies": "The subtype count uses Nat.card and the preceding cycle-system predicate. The revised noncomputable annotation permits this existing definition, and the source introduces counting before Question 6.3.",
+      "hypotheses": "All graphs passed to the count in the target have finite vertex types. The predicate on the subtype enforces the structural definition for every counted family.",
+      "nonvacuity": "Each book has at least one system. An edgeless simple graph also has a system, with corank zero and an empty family.",
+      "quantifiers": "Each admissible family on the given graph contributes one element of the subtype. Reordering a family gives the same underlying set of edge sets.",
+      "scope_and_credit": "Question 6.3 explicitly discusses both the complete list of systems and uniqueness up to symmetry. Conjecture 6.5 asks for the number of systems on each graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the exponent is zero and the formula gives one. The book at that order is a triangle with its singleton circuit system.",
+      "clause": "exact-book-count",
+      "conclusion": "The equality s(G_n)=(n-1)^{n-3} is the first required assertion. It holds as a separate conjunct inside the original positive proposition.",
+      "definitions": "The equality compares the number of admissible families on bookOn n with the natural power having base n - 1 and exponent n - 3.",
+      "dependencies": "The clause uses the frozen book and counting definitions. In the fixed upstream module BookTrees, the theorem book_count_exact states the enumeration for every natural order at least three.",
+      "hypotheses": "The lower bound n ≥ 3 puts the integer expression in the natural domain and makes both subtractions agree with the manuscript.",
+      "nonvacuity": "The book exists for all indices in the range and has positive corank. Its valid systems are the objects the formula enumerates.",
+      "quantifiers": "The first conjunct quantifies over every n ≥ 3 with the book graph determined by n. The exponent and the base are both determined by that same n.",
+      "scope_and_credit": "Corry et al. posed the counting equality in the first assertion of Conjecture 6.5. The later general count is credited to the TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes n = 3 and the book itself at each order. A graph with zero systems is included under the same inequality.",
+      "clause": "same-order-maximality",
+      "conclusion": "The comparison is s(H) ≤ s(G_n). It gives a maximum attained by the book, with equality allowed for any comparison graph.",
+      "definitions": "The left hand side counts systems of the arbitrary graph. The right hand side counts systems of the book at the same order.",
+      "dependencies": "Relabeling vertices preserves circuits, component counts and cycle-system cardinality, so representing comparison graphs by finite types with decidable equality covers the paper's graphs.",
+      "hypotheses": "The only graph restrictions are finite simple adjacency and the fixed vertex count. Disconnected graphs and graphs with isolated vertices lie in that range.",
+      "nonvacuity": "Finite vertex types of each size exist, and the book itself is a witness that every order in the comparison is inhabited.",
+      "quantifiers": "The second conjunct quantifies over every n ≥ 3 and every simple graph on a finite vertex type of cardinality n.",
+      "scope_and_credit": "The original authors assert maximality on page 22. The fixed Trureturing result negates the conjunction after the connected 49-vertex windmill gives a strictly larger count under the upstream definitions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a6f638827270696da33c0cd1377fe401d91d58db09d233f6289069393038fae",
+  "repository": "lean4human/L4H-20261210-041049-820D-CorryBookCycleSystemMaximality",
+  "reviewer_operation": "site-review-0zJB3nYFYMDcsm5cUSs_Cdolbb2pDqoreXzHknRaTdA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 6.5 on page 22 has two assertions about the same book graph at each admissible order. The first gives the exact count and the second requires it to be an upper bound for every simple graph of that order. The frozen positive proposition contains both universal assertions. The graph construction, graphic corank, circuit and cycle conditions, the exact-one union test for every nonempty subfamily, and counting individual families are accounted for by the preceding source definitions and the two target clauses. The later refutation is credited to Trureturing and addresses the second assertion, which suffices to refute the conjunction.",
+  "source_digest": "59c3a0974972cbce8d48dd532788444f2f799251fcc404d841b145e16647307d",
+  "target_id": "proposition"
+}
